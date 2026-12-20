@@ -1,0 +1,48 @@
+import type { App } from "obsidian";
+import { zh } from "src/i18n";
+import { Modal } from "obsidian";
+
+export class IgnoreModal extends Modal {
+    resolve:
+        ((value: string | PromiseLike<string> | undefined) => void) | null =
+        null;
+    constructor(
+        app: App,
+        private content: string
+    ) {
+        super(app);
+    }
+
+    openAndGetReslt(): Promise<string | undefined> {
+        return new Promise((resolve) => {
+            this.resolve = resolve;
+            this.open();
+        });
+    }
+
+    onOpen() {
+        const { contentEl, titleEl } = this;
+        titleEl.setText(zh("Edit .gitignore"));
+        const div = contentEl.createDiv();
+
+        const text = div.createEl("textarea", {
+            text: this.content,
+            cls: ["obsidian-git-textarea"],
+            attr: { rows: 10, cols: 30, wrap: "off" },
+        });
+
+        div.createEl("button", {
+            cls: ["mod-cta", "obsidian-git-center-button"],
+            text: zh("Save"),
+        }).addEventListener("click", () => {
+            this.resolve!(text.value);
+            this.close();
+        });
+    }
+
+    onClose() {
+        const { contentEl } = this;
+        contentEl.empty();
+        if (this.resolve) this.resolve(undefined);
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "author": "kinpoe-ray",
+    "authorUrl": "https://github.com/kinpoe-ray",
+    "id": "git-zh",
+    "name": "Git 中文版",
+    "description": "Obsidian Git 2.44.0 的简体中文界面版本。",
+    "isDesktopOnly": false,
+    "fundingUrl": "https://ko-fi.com/vinzent",
+    "version": "2.44.0-zh.1",
+    "minAppVersion": "1.13.0"
+}
